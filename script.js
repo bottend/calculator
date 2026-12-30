@@ -2,26 +2,6 @@ let num1;
 let num2;
 let operator;
 
-const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
-const OPERATORS = ["+", "-", "*", "/", "="];
-
-const digitButtonContainer = document.querySelector(".digit-buttons");
-const operatorButtonContainer = document.querySelector(".operator-buttons");
-
-function renderCalculatorButtons() {
-    for (let digit of DIGITS) {
-        let button = document.createElement("button");
-        button.textContent = digit;
-        digitButtonContainer.appendChild(button);
-    }
-
-    for (let operator of OPERATORS) {
-        let button = document.createElement("button");
-        button.textContent = operator;
-        operatorButtonContainer.appendChild(button);
-    }
-}
-
 renderCalculatorButtons();
 
 function add(num1, num2) {
