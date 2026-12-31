@@ -4,6 +4,7 @@ const backspaceButton = document.querySelector("#backspace");
 const digitButtons = document.querySelectorAll(".digit");
 const operatorButtons = document.querySelectorAll(".operator");
 const calculateButton = document.querySelector("#calculate");
+const decimalButton = document.querySelector("#decimal");
 
 clearButton.addEventListener("click", clearValues);
 backspaceButton.addEventListener("click", handleBackspace);
@@ -33,6 +34,14 @@ calculateButton.addEventListener("click", () => {
     let result = operate(calculator.num1, calculator.num2, calculator.operator);
     calculator.displayValue = result.toString();
     updateDisplay();
+});
+decimalButton.addEventListener("click", () => {
+    if (calculator.displayValue.includes(".")) {
+        return;
+    } else {
+        calculator.displayValue = calculator.displayValue.concat(decimalButton.textContent);
+        updateDisplay();
+    }
 });
 
 const calculator = {
