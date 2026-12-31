@@ -25,15 +25,17 @@ operatorButtons.forEach((button) => {
     button.addEventListener("click", () => {
         calculator.lastClickedType = "operator";
 
+        if (calculator.operator !== null) {
+            handleCalculation();
+        }
+
         calculator.num1 = calculator.displayValue * 1;
         calculator.operator = button.textContent;
     });
 });
 calculateButton.addEventListener("click", () => {
-    calculator.num2 = calculator.displayValue * 1;
-    let result = operate(calculator.num1, calculator.num2, calculator.operator);
-    calculator.displayValue = result.toString();
-    updateDisplay();
+    handleCalculation();
+    calculator.operator = null;
 });
 decimalButton.addEventListener("click", () => {
     if (calculator.displayValue.includes(".")) {
@@ -43,6 +45,13 @@ decimalButton.addEventListener("click", () => {
         updateDisplay();
     }
 });
+
+function handleCalculation() {
+    calculator.num2 = calculator.displayValue * 1;
+    let result = operate(calculator.num1, calculator.num2, calculator.operator);
+    calculator.displayValue = result.toString();
+    updateDisplay();
+}
 
 const calculator = {
     num1: null,
