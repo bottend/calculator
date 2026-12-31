@@ -4,7 +4,7 @@ const backspaceButton = document.querySelector("#backspace");
 const digitButtons = document.querySelectorAll(".digit");
 const operatorButtons = document.querySelectorAll(".operator");
 
-clearButton.addEventListener("click", clearDisplay);
+clearButton.addEventListener("click", clearValues);
 backspaceButton.addEventListener("click", handleBackspace);
 digitButtons.forEach((button) => {
     button.addEventListener("click", () => {
@@ -36,8 +36,12 @@ function updateDisplay() {
     numberDisplay.textContent = displayValue; 
 }
 
-function clearDisplay() {
-    displayValue = 0;
+function clearValues() {
+    num1 = null;
+    num2 = null;
+    operator = null;
+    displayValue = "0";
+    lastClickedType = null;
     updateDisplay();
 }
 
