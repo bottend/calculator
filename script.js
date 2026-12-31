@@ -8,34 +8,36 @@ backspaceButton.addEventListener("click", handleBackspace);
 digitButtons.forEach((button) => {
     button.addEventListener("click", () => {
         if (numberDisplay.textContent === "0") {
-            num1 = button.textContent;
+            displayValue = button.textContent;
             updateDisplay();
         } else {
-            num1 = num1.toString().concat(button.textContent);
+            displayValue = displayValue.concat(button.textContent);
             updateDisplay();
         }
     });
 });
 
-let num1 = 0;
-let num2 = 0;
+let displayValue = "0";
+
+let num1;
+let num2;
 let operator;
 
 function updateDisplay() {
-    numberDisplay.textContent = num1; 
+    numberDisplay.textContent = displayValue; 
 }
 
 function clearDisplay() {
-    num1 = 0;
+    displayValue = 0;
     updateDisplay();
 }
 
 function handleBackspace() {
     if (numberDisplay.textContent !== "0") {
-        num1 = num1.toString().substring(0, num1.length - 1);
+        displayValue = displayValue.toString().substring(0, displayValue.length - 1);
 
-        if (!num1) {
-            num1 = 0;
+        if (!displayValue) {
+            displayValue = 0;
         }
 
         updateDisplay();
