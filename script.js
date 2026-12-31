@@ -10,7 +10,10 @@ clearButton.addEventListener("click", clearValues);
 backspaceButton.addEventListener("click", handleBackspace);
 digitButtons.forEach((button) => {
     button.addEventListener("click", () => {
-        if (numberDisplay.textContent === "0" || calculator.lastClickedType === "operator") {
+        if (numberDisplay.textContent === "0" || 
+            calculator.lastClickedType === "operator" || 
+            calculator.lastClickedType === "calculate")
+        {
             calculator.displayValue = button.textContent;
             updateDisplay();
         } else {
@@ -34,8 +37,15 @@ operatorButtons.forEach((button) => {
     });
 });
 calculateButton.addEventListener("click", () => {
+    if (calculator.lastClickedType === "calculate") {
+        return;
+    } else if (!calculator.num1 || !calculator.operator) {
+        return;
+    }
+
     handleCalculation();
     calculator.operator = null;
+    calculator.lastClickedType = "calculate";
 });
 decimalButton.addEventListener("click", () => {
     if (calculator.displayValue.includes(".")) {
