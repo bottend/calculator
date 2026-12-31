@@ -3,6 +3,7 @@ const clearButton = document.querySelector("#clear");
 const backspaceButton = document.querySelector("#backspace");
 const digitButtons = document.querySelectorAll(".digit");
 const operatorButtons = document.querySelectorAll(".operator");
+const calculateButton = document.querySelector("#calculate");
 
 clearButton.addEventListener("click", clearValues);
 backspaceButton.addEventListener("click", handleBackspace);
@@ -22,7 +23,16 @@ digitButtons.forEach((button) => {
 operatorButtons.forEach((button) => {
     button.addEventListener("click", () => {
         calculator.lastClickedType = "operator";
+
+        calculator.num1 = calculator.displayValue * 1;
+        calculator.operator = button.textContent;
     });
+});
+calculateButton.addEventListener("click", () => {
+    calculator.num2 = calculator.displayValue * 1;
+    let result = operate(calculator.num1, calculator.num2, calculator.operator);
+    calculator.displayValue = result.toString();
+    updateDisplay();
 });
 
 const calculator = {
