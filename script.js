@@ -8,49 +8,50 @@ clearButton.addEventListener("click", clearValues);
 backspaceButton.addEventListener("click", handleBackspace);
 digitButtons.forEach((button) => {
     button.addEventListener("click", () => {
-        if (numberDisplay.textContent === "0" || lastClickedType === "operator") {
-            displayValue = button.textContent;
+        if (numberDisplay.textContent === "0" || calculator.lastClickedType === "operator") {
+            calculator.displayValue = button.textContent;
             updateDisplay();
         } else {
-            displayValue = displayValue.concat(button.textContent);
+            calculator.displayValue = calculator.displayValue.concat(button.textContent);
             updateDisplay();
         }
 
-        lastClickedType = "digit";
+        calculator.lastClickedType = "digit";
     });
 });
 operatorButtons.forEach((button) => {
     button.addEventListener("click", () => {
-        lastClickedType = "operator";
+        calculator.lastClickedType = "operator";
     });
 });
 
-let displayValue = "0";
-let lastClickedType;
-
-let num1;
-let num2;
-let operator;
+const calculator = {
+    num1: null,
+    num2: null,
+    operator: null,
+    displayValue: "0",
+    lastClickedType: null,
+}
 
 function updateDisplay() {
-    numberDisplay.textContent = displayValue; 
+    numberDisplay.textContent = calculator.displayValue; 
 }
 
 function clearValues() {
-    num1 = null;
-    num2 = null;
-    operator = null;
-    displayValue = "0";
-    lastClickedType = null;
+    calculator.num1 = null;
+    calculator.num2 = null;
+    calculator.operator = null;
+    calculator.displayValue = "0";
+    calculator.lastClickedType = null;
     updateDisplay();
 }
 
 function handleBackspace() {
     if (numberDisplay.textContent !== "0") {
-        displayValue = displayValue.toString().substring(0, displayValue.length - 1);
+        calculator.displayValue = calculator.displayValue.substring(0, calculator.displayValue.length - 1);
 
-        if (!displayValue) {
-            displayValue = 0;
+        if (!calculator.displayValue) {
+            calculator.displayValue = 0;
         }
 
         updateDisplay();
