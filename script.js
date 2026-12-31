@@ -2,22 +2,31 @@ const numberDisplay = document.querySelector(".display");
 const clearButton = document.querySelector("#clear");
 const backspaceButton = document.querySelector("#backspace");
 const digitButtons = document.querySelectorAll(".digit");
+const operatorButtons = document.querySelectorAll(".operator");
 
 clearButton.addEventListener("click", clearDisplay);
 backspaceButton.addEventListener("click", handleBackspace);
 digitButtons.forEach((button) => {
     button.addEventListener("click", () => {
-        if (numberDisplay.textContent === "0") {
+        if (numberDisplay.textContent === "0" || lastClickedType === "operator") {
             displayValue = button.textContent;
             updateDisplay();
         } else {
             displayValue = displayValue.concat(button.textContent);
             updateDisplay();
         }
+
+        lastClickedType = "digit";
+    });
+});
+operatorButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        lastClickedType = "operator";
     });
 });
 
 let displayValue = "0";
+let lastClickedType;
 
 let num1;
 let num2;
