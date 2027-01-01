@@ -26,6 +26,10 @@ digitButtons.forEach((button) => {
 });
 operatorButtons.forEach((button) => {
     button.addEventListener("click", () => {
+        if (calculator.lastClickedType === "operator") {
+            return;
+        }
+
         calculator.lastClickedType = "operator";
 
         if (calculator.operator !== null) {
