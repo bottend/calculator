@@ -71,3 +71,7 @@ button:hover {
 #calculate:hover {
     background-color: #f3c200;
 }
+
+.active-operator {
+    border: 1px solid rgb(138, 138, 138);
+}

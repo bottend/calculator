@@ -38,6 +38,10 @@ operatorButtons.forEach((button) => {
 
         calculator.num1 = calculator.displayValue * 1;
         calculator.operator = button.textContent;
+
+        operatorButtons.forEach((button) => {
+            styleActiveOperator(button);
+        });
     });
 });
 calculateButton.addEventListener("click", () => {
@@ -52,6 +56,10 @@ calculateButton.addEventListener("click", () => {
     handleCalculation();
     calculator.operator = null;
     calculator.lastClickedType = "calculate";
+
+    operatorButtons.forEach((button) => {
+        styleActiveOperator(button);
+    });
 });
 decimalButton.addEventListener("click", () => {
     if (calculator.displayValue.includes(".")) {
@@ -78,7 +86,7 @@ const calculator = {
 }
 
 function updateDisplay() {
-    numberDisplay.textContent = calculator.displayValue; 
+    numberDisplay.textContent = calculator.displayValue;
 }
 
 function clearValues() {
@@ -100,6 +108,16 @@ function handleBackspace() {
 
         updateDisplay();
     }
+}
+
+function styleActiveOperator(button) {
+    if (calculator.operator === button.textContent) {
+        button.classList.add("active-operator");
+    } else {
+        button.classList.remove("active-operator");
+    }
+
+    return;
 }
 
 function roundNumber(num) {
