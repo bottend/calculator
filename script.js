@@ -100,6 +100,21 @@ function handleBackspace() {
     }
 }
 
+function roundNumber(num) {
+    let maxDecimalAmount = 10;
+
+    if (num.toString().includes(".")) {
+        let numString = num.toString().split(".")
+        if (numString[1].length > maxDecimalAmount) {
+            return num.toFixed(maxDecimalAmount);
+        } else {
+            return num;
+        }
+    } else {
+        return num;
+    }
+}
+
 function add(num1, num2) {
     return num1 + num2;
 }
@@ -125,18 +140,26 @@ function operate(num1, num2, operator) {
         return 0;
     }
 
+    let result;
+
     switch(operator) {
         case "+":
-            return add(num1, num2);
+            result = add(num1, num2);
+            break;
         case "-":
-            return subtract(num1, num2);
+            result = subtract(num1, num2);
+            break;
         case "*":
-            return multiply(num1, num2);
+            result = multiply(num1, num2);
+            break;
         case "/":
-            return divide(num1, num2);
+            result = divide(num1, num2);
+            break;
         default:
             return;
     }
+
+    return roundNumber(result);
 }
 
 updateDisplay();
