@@ -45,6 +45,8 @@ calculateButton.addEventListener("click", () => {
         return;
     } else if (calculator.num1 === null || !calculator.operator) {
         return;
+    } else if (calculator.lastClickedType === "operator") {
+        return;
     }
 
     handleCalculation();
