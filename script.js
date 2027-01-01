@@ -39,7 +39,7 @@ operatorButtons.forEach((button) => {
 calculateButton.addEventListener("click", () => {
     if (calculator.lastClickedType === "calculate") {
         return;
-    } else if (!calculator.num1 || !calculator.operator) {
+    } else if (calculator.num1 === null || !calculator.operator) {
         return;
     }
 
@@ -113,6 +113,14 @@ function divide(num1, num2) {
 }
 
 function operate(num1, num2, operator) {
+    if (num1 === 0 && operator === "/") {
+        return 0;
+    } else if (num2 === 0 && operator === "/") {
+        alert("Division by zero is not allowed. What do you think you're doing?");
+        clearValues();
+        return 0;
+    }
+
     switch(operator) {
         case "+":
             return add(num1, num2);
