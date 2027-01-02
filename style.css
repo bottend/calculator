@@ -53,6 +53,7 @@ button {
     flex: 1;
     font-weight: bold;
     font-size: 26px;
+    color: black;
 }
 
 button:hover {
